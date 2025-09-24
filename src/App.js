@@ -1,25 +1,21 @@
-import logo from './logo.svg';
-import './App.css';
+import {useState } from 'react'
 
-function App() {
+const App = () => {
+  console.log(useState())
+
+  const [val, setVal] = useState('piya');
+
+  const nameChange = () => {
+    console.log('clicked')
+    setVal(prev => (prev === 'piya' ? 'Diya' : 'piya'))
+  }
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      {val}
+      <button onClick={nameChange}>Click Me</button>
     </div>
-  );
+  )
 }
 
-export default App;
+export default App
